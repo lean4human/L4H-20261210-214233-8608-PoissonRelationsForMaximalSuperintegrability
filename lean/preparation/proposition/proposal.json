@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a connected smooth manifold of dimension $n\\ge 1$, and let $H=K+V+U$ be a Hamiltonian of the form (52) on $T^*M$, with nondegenerate kinetic term $K$.",
+      "id": "ambient-manifold",
+      "lean_fragment": "∀ (d : ℕ) (M : Type) [TopologicalSpace M] [T2Space M]\n    [TopologicalSpace.SecondCountableTopology M] [ConnectedSpace M]\n    [ChartedSpace (Fin (d + 1) → ℝ) M],\n    (∀ r : ℕ, IsManifold (ModelWithCorners.trivial ℝ (Fin (d + 1) → ℝ)) r M) →\n    let Coord := Fin (d + 1) → ℝ\n    let Phase := Coord × Coord\n    let IntegralIndex := Option (Fin (2 * d))\n    let phaseDomain : M → Set Phase :=\n      fun a => {z | z.1 ∈ (chartAt Coord a).target}\n    let unitVector : Fin (d + 1) → Coord :=\n      fun i j => if j = i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In local cotangent coordinates $(x^a,p_a)$, write\n$$\nK=\\sum_{a,b=1}^n g^{ab}(x)p_ap_b,\\qquad\nV=\\sum_{a=1}^n v^a(x)p_a,\\qquad\nU=u(x).\n$$\nThe smooth coefficient matrix $(g^{ab}(x))$ is symmetric and invertible at every base point. Its signature is arbitrary. The magnetic term $V$ and the potential $U$ may each vanish.",
+      "id": "hamiltonian-form",
+      "lean_fragment": "let ofForm52 : (M → Phase → ℝ) → Prop :=\n      fun H =>\n        ∀ a : M,\n          ∃ (g : Coord → Fin (d + 1) → Fin (d + 1) → ℝ)\n            (v : Coord → Coord) (u : Coord → ℝ),\n            (∀ q ∈ (chartAt Coord a).target,\n              (∀ i j, g q i j = g q j i) ∧\n                Function.Injective (fun w : Coord => fun i : Fin (d + 1) =>\n                  Finset.univ.sum (fun j : Fin (d + 1) => g q i j * w j))) ∧\n            ∀ (q : Coord), q ∈ (chartAt Coord a).target → ∀ p : Coord,\n              H a (q, p) =\n                Finset.univ.sum (fun i : Fin (d + 1) =>\n                  Finset.univ.sum (fun j : Fin (d + 1) => g q i j * p i * p j)) +\n                Finset.univ.sum (fun i : Fin (d + 1) => v q i * p i) + u q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $F_k$ is smooth, has finite total degree in the momenta with coefficients depending smoothly on $x$, and satisfies $\\{F_k,H\\}=0$.",
+      "id": "global-polynomial-integrals",
+      "lean_fragment": "let globalSmooth : (M → Phase → ℝ) → Prop :=\n      fun f =>\n        (∀ a (r : ℕ), ContDiffOn ℝ r (f a) (phaseDomain a)) ∧\n          ∀ (a b x : M),\n            x ∈ (chartAt Coord a).source → x ∈ (chartAt Coord b).source →\n            ∀ p : Coord,\n              let qa := chartAt Coord a x\n              let qb := chartAt Coord b x\n              let toA : Coord → Coord := fun q => chartAt Coord a ((chartAt Coord b).symm q)\n              let pb : Coord := fun i =>\n                Finset.univ.sum (fun j : Fin (d + 1) =>\n                  p j * (fderiv ℝ toA qb (unitVector i)) j)\n              f a (qa, p) = f b (qb, pb)\n    let polynomialInMomenta : (M → Phase → ℝ) → Prop :=\n      fun f =>\n        ∃ degree : ℕ, ∀ (a : M) (q : Coord), q ∈ (chartAt Coord a).target →\n          ∃ Q : MvPolynomial (Fin (d + 1)) ℝ,\n            (∀ m ∈ Q.support, Finset.univ.sum (fun i : Fin (d + 1) => m i) ≤ degree) ∧\n              ∀ p : Coord, f a (q, p) = MvPolynomial.eval p Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The canonical Poisson bracket in these coordinates is\n$$\n\\{A,B\\}=\\sum_{a=1}^n\\left(\n\\frac{\\partial A}{\\partial x^a}\\frac{\\partial B}{\\partial p_a}\n-\\frac{\\partial A}{\\partial p_a}\\frac{\\partial B}{\\partial x^a}\n\\right).\n$$\nEvery $F_k$ is smooth, has finite total degree in the momenta with coefficients depending smoothly on $x$, and satisfies $\\{F_k,H\\}=0$.",
+      "id": "canonical-bracket-and-first-integrals",
+      "lean_fragment": "let bracket : (Phase → ℝ) → (Phase → ℝ) → Phase → ℝ :=\n      fun f g z =>\n        Finset.univ.sum (fun i : Fin (d + 1) =>\n          fderiv ℝ f z (unitVector i, 0) * fderiv ℝ g z (0, unitVector i) -\n          fderiv ℝ f z (0, unitVector i) * fderiv ℝ g z (unitVector i, 0))\n    ∀ F : IntegralIndex → M → Phase → ℝ,\n      (∀ k, globalSmooth (F k) ∧ polynomialInMomenta (F k)) →\n      ofForm52 (F none) →\n      (∀ k a, ∀ z ∈ phaseDomain a, bracket (F k a) (F none a) z = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Functional independence means that the differentials $dF_1,\\ldots,dF_{2n-1}$ are linearly independent on a dense open subset of $T^*M$.",
+      "id": "maximal-independence",
+      "lean_fragment": "∀ F : IntegralIndex → M → Phase → ℝ,\n      (∀ k, globalSmooth (F k) ∧ polynomialInMomenta (F k)) →\n      ofForm52 (F none) →\n      (∀ k a, ∀ z ∈ phaseDomain a, bracket (F k a) (F none a) z = 0) →\n      (∀ a, phaseDomain a ⊆ closure {z | z ∈ phaseDomain a ∧\n        LinearIndependent ℝ (fun k : IntegralIndex => fderiv ℝ (F k a) z)}) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following hold for every such system and every such family of integrals? For each $i,j\\in\\{1,\\ldots,2n-1\\}$, there is a real polynomial $P\\in\\mathbb R[X_1,\\ldots,X_{2n-1},Y]$ of positive degree in $Y$ such that\n$$\nP\\bigl(F_1,\\ldots,F_{2n-1},\\{F_i,F_j\\}\\bigr)=0\n$$\nidentically on $T^*M$. Here $\\{\\cdot,\\cdot\\}$ is the canonical Poisson bracket on the cotangent bundle.",
+      "id": "polynomial-relation",
+      "lean_fragment": "∀ i j : IntegralIndex,\n        ∃ P : MvPolynomial (Sum IntegralIndex Unit) ℝ,\n          (∃ m ∈ P.support, 0 < m (Sum.inr ())) ∧\n            ∀ a, ∀ z ∈ phaseDomain a,\n              MvPolynomial.eval\n                (Sum.elim (fun k => F k a z) (fun _ => bracket (F i a) (F j a) z)) P = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the question for every admissible system, every maximal family containing the Hamiltonian, and every pair of its integrals. Each pair must admit a real polynomial of positive degree in the bracket variable that vanishes upon substitution on the entire cotangent bundle.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose Problem 47. Matveev proved the geodesic result cited as Theorem 8.1. The survey also reports special cases in dimension two.",
+      "motivation": "For maximally superintegrable geodesic flows, Poisson brackets of polynomial first integrals satisfy algebraic relations. The question asks whether such relations persist when magnetic and potential terms are allowed.",
+      "statement": "Let $M$ be a connected smooth manifold of dimension $n\\ge 1$, and let $H=K+V+U$ be a Hamiltonian of the form (52) on $T^*M$, with nondegenerate kinetic term $K$. Suppose $F_1=H,F_2,\\ldots,F_{2n-1}$ are functionally independent first integrals of $H$ that are polynomial in the momenta.\n\nDoes the following hold for every such system and every such family of integrals? For each $i,j\\in\\{1,\\ldots,2n-1\\}$, there is a real polynomial $P\\in\\mathbb R[X_1,\\ldots,X_{2n-1},Y]$ of positive degree in $Y$ such that\n$$\nP\\bigl(F_1,\\ldots,F_{2n-1},\\{F_i,F_j\\}\\bigr)=0\n$$\nidentically on $T^*M$. Here $\\{\\cdot,\\cdot\\}$ is the canonical Poisson bracket on the cotangent bundle.",
+      "title": "Poisson bracket relations for maximally superintegrable Hamiltonians with magnetic and potential terms"
+    },
+    "zh": {
+      "contribution": "Lean 将问题表述为对任一符合假设的系统、任一包含哈密顿量的最大函数独立积分组，以及其中每一对积分，分别要求一个实系数多项式。这个多项式关于括号所对应的变量次数为正，代入后在整个余切丛上恒为零。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫提出第 47 题。定理 8.1 引用的纯测地结果由马特维耶夫证明。综述另记载若干二维特例。",
+      "motivation": "对于最大超可积测地流，动量多项式第一积分的泊松括号满足代数关系。原题问允许哈密顿量含磁项和势能项时，这种关系是否仍然存在。",
+      "statement": "设 $M$ 是维数 $n\\ge 1$ 的连通光滑流形，$H=K+V+U$ 是余切丛 $T^*M$ 上形如式 (52) 的哈密顿量，其中动能项 $K$ 非退化。设 $F_1=H,F_2,\\ldots,F_{2n-1}$ 是 $H$ 的函数独立的第一积分，且均为动量的多项式。\n\n对每个这样的系统和每组这样的积分，以下结论是否成立？对每一对 $i,j\\in\\{1,\\ldots,2n-1\\}$，都存在关于 $Y$ 的次数为正的实系数多项式 $P\\in\\mathbb R[X_1,\\ldots,X_{2n-1},Y]$，使得\n$$\nP\\bigl(F_1,\\ldots,F_{2n-1},\\{F_i,F_j\\}\\bigr)=0\n$$\n在整个 $T^*M$ 上恒成立。这里 $\\{\\cdot,\\cdot\\}$ 是余切丛上的典范泊松括号。",
+      "title": "含磁项和势能项的最大超可积哈密顿量的泊松括号关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-214233-8608-PoissonRelationsForMaximalSuperintegrability",
+  "review_scope": {
+    "boundary_cases": "In dimension one the family consists of the Hamiltonian. Equal indices and pairs including the Hamiltonian are covered by the polynomial consisting of its last variable. Zero magnetic and potential terms recover the geodesic case.",
+    "correspondence": {
+      "conclusion": "Every pair in every eligible family has a real polynomial relation with positive degree in the bracket variable. Evaluating it at the integrals and the bracket gives zero everywhere.",
+      "correspondence": "The distinguished index represents the Hamiltonian. The remaining indices give twice the dimension minus two additional integrals. A monomial with nonzero coefficient and positive last-variable exponent enforces the stated dependence.",
+      "definitions": "The target uses real cotangent charts and their covector transformations, a quadratic nondegenerate kinetic term, a linear magnetic term, a scalar potential and the canonical Poisson bracket.",
+      "hypotheses": "The base is a connected smooth manifold of positive dimension. A full family of smooth momentum-polynomial first integrals containing the Hamiltonian is functionally independent on a dense open subset of the cotangent bundle.",
+      "reviewer": "site-review-YJvEJRnZYtrpgmVotJspxFu6ArfFyCvkaUC-Vu0vdTw",
+      "scope": "The claim ranges over all signatures and admits either lower-order term to vanish. Each pair can use its own polynomial. The source asks a single question about existence of these relations.",
+      "source_statement": "Problem 47 on page 51 of the fixed preprint asks to generalize Theorem 8.1 to the Hamiltonians in equation (52). Page 50 supplies the admissible systems and the exact polynomial relation."
+    },
+    "dependencies": "Equation (52) and Theorem 8.1 define the source statement. The target uses Mathlib chart, derivative and polynomial definitions. The geodesic theorem and the cited two-dimensional cases address particular systems.",
+    "domains": "The functions are global real functions on the cotangent bundle of a connected smooth real manifold. Chartwise expressions cover all base points and covectors.",
+    "nonvacuity": "The flat Euclidean plane has a qualifying family given by kinetic energy, first coordinate momentum and angular momentum. The second momentum being nonzero gives a dense open rank-three locus. Positive degree in the final variable rules out the zero polynomial.",
+    "preparer": "site-publication-033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
+    "reviewer": "site-review-YJvEJRnZYtrpgmVotJspxFu6ArfFyCvkaUC-Vu0vdTw",
+    "source_sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479",
+    "target_digest": "98c00a5b0da3e729ad740f3bf279dfd91c5786ce7a331bab3b3d29205d515de2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "§8.1, Problem 47, PDF p. 51. Equation (52) and Theorem 8.1 appear on PDF p. 50.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev pose Problem 47. The geodesic result in Theorem 8.1 is due to Vladimir S. Matveev [113]. The survey cites [82] and [107] for the Darboux special case and [118] for the two-dimensional linear and cubic case.",
+    "revision": "033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
+    "sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479"
+  },
+  "source_digest": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479",
+  "sources": {
+    "README.md": {
+      "sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (d : ℕ) (M : Type) [TopologicalSpace M] [T2Space M]\n    [TopologicalSpace.SecondCountableTopology M] [ConnectedSpace M]\n    [ChartedSpace (Fin (d + 1) → ℝ) M],\n    (∀ r : ℕ, IsManifold (ModelWithCorners.trivial ℝ (Fin (d + 1) → ℝ)) r M) →\n    let Coord := Fin (d + 1) → ℝ\n    let Phase := Coord × Coord\n    let IntegralIndex := Option (Fin (2 * d))\n    let phaseDomain : M → Set Phase :=\n      fun a => {z | z.1 ∈ (chartAt Coord a).target}\n    let unitVector : Fin (d + 1) → Coord :=\n      fun i j => if j = i then 1 else 0\n    let globalSmooth : (M → Phase → ℝ) → Prop :=\n      fun f =>\n        (∀ a (r : ℕ), ContDiffOn ℝ r (f a) (phaseDomain a)) ∧\n          ∀ (a b x : M),\n            x ∈ (chartAt Coord a).source → x ∈ (chartAt Coord b).source →\n            ∀ p : Coord,\n              let qa := chartAt Coord a x\n              let qb := chartAt Coord b x\n              let toA : Coord → Coord := fun q => chartAt Coord a ((chartAt Coord b).symm q)\n              let pb : Coord := fun i =>\n                Finset.univ.sum (fun j : Fin (d + 1) =>\n                  p j * (fderiv ℝ toA qb (unitVector i)) j)\n              f a (qa, p) = f b (qb, pb)\n    let polynomialInMomenta : (M → Phase → ℝ) → Prop :=\n      fun f =>\n        ∃ degree : ℕ, ∀ (a : M) (q : Coord), q ∈ (chartAt Coord a).target →\n          ∃ Q : MvPolynomial (Fin (d + 1)) ℝ,\n            (∀ m ∈ Q.support, Finset.univ.sum (fun i : Fin (d + 1) => m i) ≤ degree) ∧\n              ∀ p : Coord, f a (q, p) = MvPolynomial.eval p Q\n    let ofForm52 : (M → Phase → ℝ) → Prop :=\n      fun H =>\n        ∀ a : M,\n          ∃ (g : Coord → Fin (d + 1) → Fin (d + 1) → ℝ)\n            (v : Coord → Coord) (u : Coord → ℝ),\n            (∀ q ∈ (chartAt Coord a).target,\n              (∀ i j, g q i j = g q j i) ∧\n                Function.Injective (fun w : Coord => fun i : Fin (d + 1) =>\n                  Finset.univ.sum (fun j : Fin (d + 1) => g q i j * w j))) ∧\n            ∀ (q : Coord), q ∈ (chartAt Coord a).target → ∀ p : Coord,\n              H a (q, p) =\n                Finset.univ.sum (fun i : Fin (d + 1) =>\n                  Finset.univ.sum (fun j : Fin (d + 1) => g q i j * p i * p j)) +\n                Finset.univ.sum (fun i : Fin (d + 1) => v q i * p i) + u q\n    let bracket : (Phase → ℝ) → (Phase → ℝ) → Phase → ℝ :=\n      fun f g z =>\n        Finset.univ.sum (fun i : Fin (d + 1) =>\n          fderiv ℝ f z (unitVector i, 0) * fderiv ℝ g z (0, unitVector i) -\n          fderiv ℝ f z (0, unitVector i) * fderiv ℝ g z (unitVector i, 0))\n    ∀ F : IntegralIndex → M → Phase → ℝ,\n      (∀ k, globalSmooth (F k) ∧ polynomialInMomenta (F k)) →\n      ofForm52 (F none) →\n      (∀ k a, ∀ z ∈ phaseDomain a, bracket (F k a) (F none a) z = 0) →\n      (∀ a, phaseDomain a ⊆ closure {z | z ∈ phaseDomain a ∧\n        LinearIndependent ℝ (fun k : IntegralIndex => fderiv ℝ (F k a) z)}) →\n      ∀ i j : IntegralIndex,\n        ∃ P : MvPolynomial (Sum IntegralIndex Unit) ℝ,\n          (∃ m ∈ P.support, 0 < m (Sum.inr ())) ∧\n            ∀ a, ∀ z ∈ phaseDomain a,\n              MvPolynomial.eval\n                (Sum.elim (fun k => F k a z) (fun _ => bracket (F i a) (F j a) z)) P = 0\n\n)\n",
+    "state": "preparing",
+    "target_digest": "98c00a5b0da3e729ad740f3bf279dfd91c5786ce7a331bab3b3d29205d515de2"
+  },
+  "target_id": "proposition"
+}
