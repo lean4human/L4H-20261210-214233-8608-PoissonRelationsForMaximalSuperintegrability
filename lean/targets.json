@@ -24,6 +24,30 @@
           "value": "此题问在哈密顿量中加入磁项和势能项后，最大超可积测地流的第一积分泊松括号所满足的代数依赖关系是否仍然存在。"
         }
       },
+      "review": {
+        "boundary_cases": "In dimension one the family consists of the Hamiltonian. Equal indices and pairs including the Hamiltonian are covered by the polynomial consisting of its last variable. Zero magnetic and potential terms recover the geodesic case.",
+        "correspondence": {
+          "conclusion": "Every pair in every eligible family has a real polynomial relation with positive degree in the bracket variable. Evaluating it at the integrals and the bracket gives zero everywhere.",
+          "correspondence": "The distinguished index represents the Hamiltonian. The remaining indices give twice the dimension minus two additional integrals. A monomial with nonzero coefficient and positive last-variable exponent enforces the stated dependence.",
+          "definitions": "The target uses real cotangent charts and their covector transformations, a quadratic nondegenerate kinetic term, a linear magnetic term, a scalar potential and the canonical Poisson bracket.",
+          "hypotheses": "The base is a connected smooth manifold of positive dimension. A full family of smooth momentum-polynomial first integrals containing the Hamiltonian is functionally independent on a dense open subset of the cotangent bundle.",
+          "reviewer": "site-review-YJvEJRnZYtrpgmVotJspxFu6ArfFyCvkaUC-Vu0vdTw",
+          "scope": "The claim ranges over all signatures and admits either lower-order term to vanish. Each pair can use its own polynomial. The source asks a single question about existence of these relations.",
+          "source_statement": "Problem 47 on page 51 of the fixed preprint asks to generalize Theorem 8.1 to the Hamiltonians in equation (52). Page 50 supplies the admissible systems and the exact polynomial relation."
+        },
+        "dependencies": "Equation (52) and Theorem 8.1 define the source statement. The target uses Mathlib chart, derivative and polynomial definitions. The geodesic theorem and the cited two-dimensional cases address particular systems.",
+        "domains": "The functions are global real functions on the cotangent bundle of a connected smooth real manifold. Chartwise expressions cover all base points and covectors.",
+        "evidence": {
+          "audit_sha256": "d180949d38f64c961071b82a5ed1df061daf8dc70a51aee4be8dffa8a5465b57",
+          "owner_pull_request": 1,
+          "proposal_sha256": "402936c65b8340dd8cc3d6f3d97b9fa9fb04458db9a3633606dbdedbd03287e0"
+        },
+        "nonvacuity": "The flat Euclidean plane has a qualifying family given by kinetic energy, first coordinate momentum and angular momentum. The second momentum being nonzero gives a dense open rank-three locus. Positive degree in the final variable rules out the zero polynomial.",
+        "preparer": "site-publication-033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
+        "reviewer": "site-review-YJvEJRnZYtrpgmVotJspxFu6ArfFyCvkaUC-Vu0vdTw",
+        "source_sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479",
+        "target_digest": "98c00a5b0da3e729ad740f3bf279dfd91c5786ce7a331bab3b3d29205d515de2"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
         "sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98c00a5b0da3e729ad740f3bf279dfd91c5786ce7a331bab3b3d29205d515de2"
     }
   }
