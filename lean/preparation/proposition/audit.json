@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest value of d gives a one-dimensional base. A zero-dimensional base cannot carry the stated family containing the Hamiltonian.",
+      "clause": "ambient-manifold",
+      "conclusion": "The ambient type and its charts are fixed for the whole family and for evaluation of the eventual identity throughout the cotangent bundle.",
+      "definitions": "The Euclidean chart model has one coordinate for each element of Fin of d plus one. The product records coordinates and covector components.",
+      "dependencies": "The smooth manifold and cotangent setting come from Theorem 8.1 and equation (52) on page 50 of the fixed preprint.",
+      "hypotheses": "Hausdorffness and second countability are the usual manifold conventions. The condition at each finite differentiability order gives smooth charts.",
+      "nonvacuity": "Each real Euclidean space of positive dimension is a connected smooth base with the required coordinate model.",
+      "quantifiers": "The theorem binds every connected smooth base manifold in each positive dimension before choosing the integrals.",
+      "scope_and_credit": "Problem 47 retains the ambient manifold class in Theorem 8.1, which the survey attributes to Vladimir S. Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The kinetic term can have any signature. Either lower-order term may vanish, including the case where both vanish.",
+      "clause": "hamiltonian-form",
+      "conclusion": "The resulting phase-space function is exactly the Hamiltonian selected by the distinguished index in the family.",
+      "definitions": "The nested sum is the quadratic kinetic term. The single sum is the term linear in momentum. The last term depends only on position.",
+      "dependencies": "The shape and nondegeneracy conditions come from equation (52) and its explanation on page 50.",
+      "hypotheses": "Symmetry and injectivity of the finite square matrix give the pointwise cometric condition. Recovering coefficients from fixed-covector evaluations of the smooth Hamiltonian gives their smoothness.",
+      "nonvacuity": "The constant Euclidean inverse metric satisfies the kinetic hypothesis. Smooth linear and scalar terms are permitted by this clause.",
+      "quantifiers": "The Hamiltonian has the indicated form in every cotangent coordinate chart, with nondegeneracy required at each base point.",
+      "scope_and_credit": "The three survey authors pose the question for the full Hamiltonian in equation (52), including its lower-order terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero allows smooth functions of position at the representation level. First-integral and independence conditions still constrain the family.",
+      "clause": "global-polynomial-integrals",
+      "conclusion": "The chart representation supplies global functions on the entire cotangent bundle for both sides of the Poisson relation.",
+      "definitions": "The momentum transformation is dual to the derivative of the change from the second base chart to the first. Compatibility identifies evaluations at the same covector.",
+      "dependencies": "Fiber-degree bounds are invariant under linear covector changes. The overlap rule uses the cotangent transition derived from the smooth chart change.",
+      "hypotheses": "At each base point a multivariate polynomial in momentum realizes the fiber function. Finite polynomial interpolation recovers smooth coefficient functions from fixed-momentum evaluations.",
+      "nonvacuity": "The Euclidean kinetic energy and the components of momentum furnish smooth polynomials in the momentum coordinates.",
+      "quantifiers": "For each family member the target requires compatible smooth chart functions and a finite degree bound valid in every fiber and chart.",
+      "scope_and_credit": "Page 50 fixes the use of first integrals polynomial in the momenta. Page 51 asks about the complete integrals in the generalized system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula gives zero for self brackets. The first-integral condition and antisymmetry give zero when either argument is the Hamiltonian.",
+      "clause": "canonical-bracket-and-first-integrals",
+      "conclusion": "The same formula imposes conservation against the Hamiltonian and supplies the bracket in the last polynomial variable.",
+      "definitions": "Directional derivatives along the base and momentum basis vectors give the partial derivatives in the displayed canonical Poisson bracket.",
+      "dependencies": "The chart transitions preserve the canonical cotangent Poisson bracket, so chartwise equality expresses the global identity.",
+      "hypotheses": "The local phase domain is open with unrestricted momentum. Smoothness on it gives ordinary derivatives at every point of evaluation.",
+      "nonvacuity": "For the flat kinetic Hamiltonian the coordinate momenta commute with the Hamiltonian, by the vanishing base derivatives.",
+      "quantifiers": "Every family member commutes with the Hamiltonian at all phase points in every chart before the target quantifies over bracket pairs.",
+      "scope_and_credit": "Theorem 8.1 uses the cotangent Poisson bracket. Problem 47 carries this operation to the Hamiltonians of equation (52).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one-dimensional base the family consists of the Hamiltonian alone. Its differential is required to be generically nonzero.",
+      "clause": "maximal-independence",
+      "conclusion": "The rank hypothesis ensures that the polynomial identity is sought for a maximally superintegrable family.",
+      "definitions": "The distinguished index represents the Hamiltonian and the remaining indices have cardinality twice d, for a total of twice the dimension minus one.",
+      "dependencies": "The rank condition is invariant under phase-coordinate changes because the derivatives transform by an invertible linear map on each overlap.",
+      "hypotheses": "Continuity of the differentials makes full rank an open condition. Inclusion of each phase domain in the closure of its full-rank locus gives the dense open convention.",
+      "nonvacuity": "On the Euclidean plane the kinetic energy, first momentum and angular momentum have independent differentials wherever the second momentum is nonzero.",
+      "quantifiers": "The hypothesis requires independence of the entire indexed family on a dense subset of every phase chart.",
+      "scope_and_credit": "The definition preceding Theorem 8.1 fixes the cardinality and its statement specifies that the Hamiltonian is among the independent integrals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the indices agree or one is the Hamiltonian, the last variable alone gives a witness. Vanishing lower-order terms give the geodesic case.",
+      "clause": "polynomial-relation",
+      "conclusion": "Substituting the full integrals and their full bracket yields zero at every cotangent point. The target states the affirmative direction of the open question.",
+      "definitions": "The polynomial has real coefficients and one variable for each integral plus one for the bracket. Its monomial support contains a strictly positive exponent in the bracket variable.",
+      "dependencies": "The conclusion and its positive last-variable degree come from Theorem 8.1. Problem 47 asks for the same conclusion for equation (52).",
+      "hypotheses": "The family is globally smooth, polynomial in momenta with finite degree, functionally independent and conserved for the specified Hamiltonian.",
+      "nonvacuity": "The support condition excludes the zero polynomial and every polynomial of degree zero in the bracket variable. It permits a witness when the bracket vanishes.",
+      "quantifiers": "For each admissible system, family and pair of indices there is an existentially quantified polynomial, chosen before the universal quantification over charts and points.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev pose Problem 47. The survey reports the stronger same-polynomial property for the Darboux case separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "402936c65b8340dd8cc3d6f3d97b9fa9fb04458db9a3633606dbdedbd03287e0",
+  "repository": "lean4human/L4H-20261210-214233-8608-PoissonRelationsForMaximalSuperintegrability",
+  "reviewer_operation": "site-review-YJvEJRnZYtrpgmVotJspxFu6ArfFyCvkaUC-Vu0vdTw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 47 on page 51 of arXiv version 1 supplies a single requested extension. Equation (52) and the definition of maximal superintegrability on page 50 specify the Hamiltonian class and the size of the first-integral family. Theorem 8.1 supplies the family order, the pairwise existence of a polynomial of positive final-variable degree and the global identity. The six clauses account for the ambient manifold, Hamiltonian, global smooth momentum-polynomial functions, conservation and bracket, maximal functional independence and the final algebraic relation. The following paragraphs describe restricted results and examples. Problem 48 on page 52 poses a separate construction question.",
+  "source_digest": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479",
+  "target_id": "proposition"
+}
