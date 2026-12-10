@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-214233-8608-PoissonRelationsForMaximalSuperintegrability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M$ be a connected smooth manifold of dimension $n\\ge 1$, and let $H=K+V+U$ be a Hamiltonian of the form (52) on $T^*M$, with nondegenerate kinetic term $K$. Suppose $F_1=H,F_2,\\ldots,F_{2n-1}$ are functionally independent first integrals of $H$ that are polynomial in the momenta.\n\nDoes the following hold for every such system and every such family of integrals? For each $i,j\\in\\{1,\\ldots,2n-1\\}$, there is a real polynomial $P\\in\\mathbb R[X_1,\\ldots,X_{2n-1},Y]$ of positive degree in $Y$ such that\n$$\nP\\bigl(F_1,\\ldots,F_{2n-1},\\{F_i,F_j\\}\\bigr)=0\n$$\nidentically on $T^*M$. Here $\\{\\cdot,\\cdot\\}$ is the canonical Poisson bracket on the cotangent bundle.",
+          "title": "Poisson bracket relations for maximally superintegrable Hamiltonians with magnetic and potential terms",
+          "value": "The question asks whether the algebraic dependence of Poisson brackets in a maximally superintegrable geodesic flow persists after adding magnetic and potential terms to the Hamiltonian."
+        },
+        "zh": {
+          "statement": "设 $M$ 是维数 $n\\ge 1$ 的连通光滑流形，$H=K+V+U$ 是余切丛 $T^*M$ 上形如式 (52) 的哈密顿量，其中动能项 $K$ 非退化。设 $F_1=H,F_2,\\ldots,F_{2n-1}$ 是 $H$ 的函数独立的第一积分，且均为动量的多项式。\n\n对每个这样的系统和每组这样的积分，以下结论是否成立？对每一对 $i,j\\in\\{1,\\ldots,2n-1\\}$，都存在关于 $Y$ 的次数为正的实系数多项式 $P\\in\\mathbb R[X_1,\\ldots,X_{2n-1},Y]$，使得\n$$\nP\\bigl(F_1,\\ldots,F_{2n-1},\\{F_i,F_j\\}\\bigr)=0\n$$\n在整个 $T^*M$ 上恒成立。这里 $\\{\\cdot,\\cdot\\}$ 是余切丛上的典范泊松括号。",
+          "title": "含磁项和势能项的最大超可积哈密顿量的泊松括号关系",
+          "value": "此题问在哈密顿量中加入磁项和势能项后，最大超可积测地流的第一积分泊松括号所满足的代数依赖关系是否仍然存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "§8.1, Problem 47, PDF p. 51. Equation (52) and Theorem 8.1 appear on PDF p. 50.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev pose Problem 47. The geodesic result in Theorem 8.1 is due to Vladimir S. Matveev [113]. The survey cites [82] and [107] for the Darboux special case and [118] for the two-dimensional linear and cubic case.",
+        "revision": "033ab60d6e9bdfaaa5fa5ada57ae3fb12bfa58a4",
+        "sha256": "638f765695236ddc9d8d67e1ddcb382f5fd22786c4fe593a96815e39d351f479"
+      },
+      "state": "preparing",
+      "target_digest": "98c00a5b0da3e729ad740f3bf279dfd91c5786ce7a331bab3b3d29205d515de2"
+    }
+  }
 }
